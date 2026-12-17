@@ -40,5 +40,5 @@ jobs:
       uses: actions/upload-artifact@v6
       with:
         name: allure-report
-        path: target/site/allure-maven-plugin/
+        path: target/site/allure-maven-plugin/index.html
 
