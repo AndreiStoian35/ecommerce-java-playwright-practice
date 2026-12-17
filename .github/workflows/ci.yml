@@ -25,5 +25,5 @@ jobs:
       run: mvn -B package --file pom.xml -DskipTests
 
     - name: Install Playwright Dependencies
-      run: npm init playwright@latest
+      run: mvn exec:java -e -D exec.mainClass=com.microsoft.playwright.CLI -D exec.args="install --with-deps chromium"
 
