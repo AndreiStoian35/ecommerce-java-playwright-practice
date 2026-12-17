@@ -29,3 +29,16 @@ jobs:
 
     - name: Run Java Tests
       run: mvn clean test -Dheadless=true
+
+
+    - name: Generate Allure report
+      if: always()
+      run: mvn allure:report
+
+    - name: Upload Allure report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: allure-report
+        path: target/site/allure-maven-plugin/
+
